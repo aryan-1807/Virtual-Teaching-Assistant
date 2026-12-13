@@ -1,6 +1,7 @@
 import html
 import sys
 import subprocess
+from uuid import uuid4
 
 # --- INLINE ENVIRONMENT GUARD ---
 try:
@@ -30,7 +31,9 @@ from services.document_store import (
     save_document,
     load_document,
     save_vector_store,
-    load_vector_store
+    load_vector_store,
+    clear_session_storage,
+    cleanup_old_sessions,
 )
 from services.rag_service import (
     create_vector_store,
@@ -43,6 +46,9 @@ st.set_page_config(page_title=PAGE_TITLE, layout=LAYOUT_STYLE)
 load_css()
 sync_theme()
 
+if "session_id" not in st.session_state:
+    st.session_state.session_id = uuid4().hex
+    cleanup_old_sessions(max_age_hours=24)
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
 if "processed_file_identifier" not in st.session_state:
@@ -109,7 +115,7 @@ with middle:
         st.session_state.active_file_type = detected_type
         st.session_state.last_execution_query = ""
         st.session_state.active_chunk_count = 0
-        save_document("")
+        clear_session_storage(st.session_state.session_id)
         st.rerun()
 
     if current_source_name is None and st.session_state.processed_file_identifier is not None:
@@ -120,7 +126,7 @@ with middle:
         st.session_state.active_file_type = None
         st.session_state.last_execution_query = ""
         st.session_state.active_chunk_count = 0
-        save_document("")
+        clear_session_storage(st.session_state.session_id)
         st.rerun()
 
     # --- PROCESSING PIPELINE ENGINE & AUTO-SOLVER ---
@@ -136,9 +142,9 @@ with middle:
                 incoming_text = extract_video_text(video)
 
         if incoming_text and incoming_text.strip() and "Error" not in incoming_text:
-            save_document(incoming_text)
+            save_document(incoming_text, session_id=st.session_state.session_id)
             index, chunks = create_vector_store(incoming_text)
-            save_vector_store(index, chunks)
+            save_vector_store(index, chunks, session_id=st.session_state.session_id)
             st.session_state.processed_file_identifier = current_source_name
             st.session_state.active_chunk_count = len(chunks)
             st.session_state.pending_toast = f"🎯 Loaded and indexed {current_source_name} ({len(chunks)} chunks)!"
@@ -197,7 +203,7 @@ with middle:
             st.session_state.active_chunk_count = 0
             st.session_state.chat_history = []
             st.session_state.pending_toast = "🗑️ Cleared active source cache."
-            save_document("")
+            clear_session_storage(st.session_state.session_id)
             st.rerun()
 
     task_mode = None
@@ -233,12 +239,12 @@ with middle:
 
     # Processing Core Loops
     if active_trigger and task_mode and (execution_query or task_mode == "CONVERT_QA"):
-        index, chunks = load_vector_store()
+        index, chunks = load_vector_store(session_id=st.session_state.session_id)
 
         if index is not None:
             with st.spinner(f"Processing request in {level} Mode..."):
                 if task_mode == "CONVERT_QA":
-                    full_context = load_document()
+                    full_context = load_document(session_id=st.session_state.session_id)
                     answer = convert_to_qa_format(full_context, level=level)
                 else:
                     context = search_document(execution_query, index, chunks)
@@ -325,7 +331,7 @@ with middle:
 
     # 6. Raw Content Document Drawer View
     if st.session_state.processed_file_identifier:
-        raw_text = load_document()
+        raw_text = load_document(session_id=st.session_state.session_id)
         if raw_text:
             st.write("")
             with st.expander(f"📄 View Active Knowledge Base Source Content ({st.session_state.processed_file_identifier})"):
