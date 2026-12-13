@@ -1,7 +1,9 @@
 import streamlit as st
+import streamlit.components.v1 as components
 
 _DARK_THEME_OVERRIDES = """
-:root {
+:root:not([data-vta-theme="light"]) {
+    color-scheme: dark;
     --canvas-bg: #07111e;
     --canvas-base-2: #0b1829;
     --canvas-grad-1: rgba(56, 189, 248, 0.13);
@@ -55,9 +57,78 @@ _DARK_THEME_OVERRIDES = """
 }
 """
 
+_THEME_SYNC_SCRIPT = """
+<script>
+(function() {
+  const parentWin = window.parent;
+  const root = parentWin.document.documentElement;
+
+  function detectMode() {
+    try {
+      // 1. Check Streamlit's explicit client-side theme choice in localStorage
+      const ls = parentWin.localStorage;
+      for (let i = 0; i < ls.length; i++) {
+        const key = ls.key(i);
+        if (key && key.indexOf("stActiveTheme") !== -1) {
+          const raw = ls.getItem(key);
+          if (!raw) continue;
+          const parsed = JSON.parse(raw);
+          const name = String((parsed && parsed.name) || "").toLowerCase();
+          if (name.includes("dark")) return "dark";
+          if (name.includes("light")) return "light";
+          if (name.includes("system")) {
+            return parentWin.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
+          }
+          // Custom theme base fallback
+          const base = parsed && parsed.themeInput && parsed.themeInput.base;
+          if (base === 1 || String(base).toLowerCase() === "dark") return "dark";
+          if (base === 0 || String(base).toLowerCase() === "light") return "light";
+        }
+      }
+    } catch (e) {}
+
+    // 2. Fallback to system preference when no explicit choice is stored
+    try {
+      return parentWin.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "dark"
+        : "light";
+    } catch (e) {
+      return "light";
+    }
+  }
+
+  function applyTheme() {
+    const mode = detectMode();
+    if (root.getAttribute("data-vta-theme") !== mode) {
+      root.setAttribute("data-vta-theme", mode);
+    }
+  }
+
+  applyTheme();
+
+  if (!parentWin.__vtaThemeWatcherInstalled) {
+    parentWin.__vtaThemeWatcherInstalled = true;
+
+    try {
+      const mq = parentWin.matchMedia("(prefers-color-scheme: dark)");
+      if (mq.addEventListener) mq.addEventListener("change", applyTheme);
+      else if (mq.addListener) mq.addListener(applyTheme);
+    } catch (e) {}
+
+    parentWin.addEventListener("storage", applyTheme);
+
+    // Lightweight poll catches same-tab localStorage updates from Streamlit's Settings menu
+    parentWin.setInterval(applyTheme, 350);
+  }
+})();
+</script>
+"""
+
 
 def _detect_theme_mode():
-    """Return 'dark' or 'light' based on Streamlit's active theme context."""
+    """Return 'dark' or 'light' based on Streamlit's server-side theme context."""
     try:
         theme = getattr(getattr(st, "context", None), "theme", None)
         if theme is not None:
@@ -69,6 +140,11 @@ def _detect_theme_mode():
     except Exception:
         pass
     return "light"
+
+
+def sync_theme():
+    """Attach a lightweight client-side observer so System/Light/Dark switches instantly."""
+    components.html(_THEME_SYNC_SCRIPT, height=0, width=0)
 
 
 def load_css():

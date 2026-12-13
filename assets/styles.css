@@ -9,7 +9,10 @@
    so users are never trapped in Dark Mode.
    ========================================================= */
 
-:root {
+:root,
+html[data-vta-theme="light"] {
+    color-scheme: light;
+
     /* ---------- Light Mode Default (Sky-Blue + Aqua Mist) ---------- */
     --canvas-bg: #e8f4fa;
     --canvas-grad-1: rgba(56, 189, 248, 0.22);
@@ -71,6 +74,62 @@
     --radius-pill: 28px;
 }
 
+html[data-vta-theme="dark"] {
+    color-scheme: dark;
+
+    /* ---------- Dark Mode (Deep Dark Slate-Ocean) ---------- */
+    --canvas-bg: #07111e;
+    --canvas-base-2: #0b1829;
+    --canvas-grad-1: rgba(56, 189, 248, 0.13);
+    --canvas-grad-2: rgba(45, 212, 191, 0.09);
+    --canvas-grad-3: rgba(99, 102, 241, 0.11);
+
+    --glass-bg: rgba(15, 27, 45, 0.76);
+    --glass-bg-hover: rgba(23, 39, 64, 0.88);
+    --glass-bg-soft: rgba(15, 27, 45, 0.58);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-border-strong: rgba(255, 255, 255, 0.24);
+    --glass-rim-top: rgba(255, 255, 255, 0.22);
+    --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    --glass-shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+
+    --text-primary: #f4f8fc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --title-grad-top: #f8fbff;
+    --title-grad-bottom: #cbd5e1;
+
+    --accent: #38bdf8;
+    --accent-hover: #7dd3fc;
+    --accent-soft: rgba(56, 189, 248, 0.16);
+    --accent-border: rgba(56, 189, 248, 0.38);
+
+    --btn-bg: rgba(19, 34, 56, 0.78);
+    --btn-bg-hover: rgba(29, 49, 78, 0.90);
+    --btn-disabled-bg: rgba(15, 27, 45, 0.44);
+    --btn-disabled-text: rgba(203, 213, 225, 0.48);
+    --btn-disabled-border: rgba(255, 255, 255, 0.08);
+
+    --chat-user-bg: rgba(20, 44, 72, 0.84);
+    --chat-user-border: rgba(56, 189, 248, 0.28);
+    --chat-assistant-bg: rgba(15, 27, 45, 0.80);
+    --chat-assistant-border: rgba(255, 255, 255, 0.14);
+
+    --input-bg: rgba(15, 27, 45, 0.88);
+    --input-border: rgba(255, 255, 255, 0.20);
+    --input-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --input-submit-disabled-bg: rgba(255, 255, 255, 0.12);
+    --input-submit-disabled-fg: #94a3b8;
+
+    --textarea-bg: rgba(7, 17, 30, 0.72);
+    --divider-line: rgba(255, 255, 255, 0.14);
+    --logo-bg: linear-gradient(155deg, rgba(30, 52, 82, 0.82) 0%, rgba(15, 27, 45, 0.72) 100%);
+    --logo-fill: rgba(56, 189, 248, 0.18);
+    --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+    --scrollbar-thumb-hover: rgba(255, 255, 255, 0.30);
+}
+
 /* ---------- Ambient Canvas ---------- */
 html, body, .stApp,
 [data-testid="stAppViewContainer"],
@@ -86,6 +145,24 @@ html, body, .stApp,
     font-family: var(--font-body) !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+}
+
+[data-testid="stSidebar"],
+[data-testid="stSidebar"] > div:first-child {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(16px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
+    border-right: 1px solid var(--glass-border) !important;
+    color: var(--text-primary) !important;
+}
+
+/* Collapse zero-height runtime theme-sync iframe wrapper */
+[data-testid="stElementContainer"]:has(iframe[height="0"]) {
+    height: 0 !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
 }
 
 [data-testid="stHeader"] {

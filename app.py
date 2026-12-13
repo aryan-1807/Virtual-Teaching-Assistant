@@ -16,7 +16,7 @@ from components.header import render_header
 from components.action_buttons import render_buttons
 from components.complexity_selector import render_complexity
 
-from utils.helpers import load_css
+from utils.helpers import load_css, sync_theme
 from utils.constants import PAGE_TITLE, LAYOUT_STYLE
 from services.pdf_processor import extract_pdf_text
 from services.image_processor import extract_image_text
@@ -41,6 +41,7 @@ from services.llm_service import ask_gemini
 # 1. Base Initialization
 st.set_page_config(page_title=PAGE_TITLE, layout=LAYOUT_STYLE)
 load_css()
+sync_theme()
 
 if "chat_history" not in st.session_state:
     st.session_state.chat_history = []
