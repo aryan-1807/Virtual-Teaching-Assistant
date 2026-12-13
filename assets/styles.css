@@ -436,11 +436,6 @@ hr, [data-testid="stDivider"] hr {
     box-shadow: var(--glass-shadow-soft) !important;
 }
 
-[data-testid="stFileUploaderDropzone"] button p,
-[data-testid="stFileUploaderDropzone"] button span {
-    color: var(--text-primary) !important;
-}
-
 [data-testid="stFileUploaderDropzone"] button:hover {
     background: var(--btn-bg-hover) !important;
     border-color: var(--accent-border) !important;
@@ -529,148 +524,54 @@ div.stButton > button:disabled span {
     box-shadow: var(--glass-shadow-soft) !important;
 }
 
-[data-testid="stRadio"] [role="radiogroup"] > label p,
-[data-testid="stRadio"] [role="radiogroup"] > label span {
+[data-testid="stRadio"] [role="radiogroup"] > label p {
     font-family: var(--font-sans) !important;
     font-size: 0.88rem !important;
     font-weight: 600 !important;
     color: var(--text-primary) !important;
 }
 
-/* Native BaseWeb / Streamlit Radio Circle (covers all Streamlit versions) */
-[data-testid="stRadio"] [role="radiogroup"] label > div:first-child,
-[data-testid="stRadio"] [role="radiogroup"] label > div:first-of-type,
-[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child,
-[data-testid="stRadio"] [data-baseweb="radio"] > div:first-of-type {
+/* Radio circle indicator ONLY (color/border/box-shadow only — no layout overrides) */
+[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child {
     background-color: transparent !important;
-    background: transparent !important;
     border: 2px solid var(--text-muted) !important;
-    width: 16px !important;
-    height: 16px !important;
-    min-width: 16px !important;
-    min-height: 16px !important;
-    border-radius: 50% !important;
-    box-sizing: border-box !important;
     box-shadow: none !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    transition: background-color 150ms ease, border-color 150ms ease !important;
 }
 
-/* Unselected inner dot: force transparent & hidden (prevents black fill) */
-[data-testid="stRadio"] [role="radiogroup"] label > div:first-child > div,
-[data-testid="stRadio"] [role="radiogroup"] label > div:first-of-type > div,
-[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child > div,
-[data-testid="stRadio"] [data-baseweb="radio"] > div:first-of-type > div {
+[data-testid="stRadio"] [data-baseweb="radio"] > div:first-child > div {
     background-color: transparent !important;
-    background: transparent !important;
-    width: 6px !important;
-    height: 6px !important;
-    border-radius: 50% !important;
-    transform: scale(0) !important;
-    opacity: 0 !important;
     box-shadow: none !important;
-    transition: transform 150ms ease, background-color 150ms ease, opacity 150ms ease !important;
 }
 
-[data-testid="stRadio"] [role="radiogroup"] label:hover > div:first-child,
-[data-testid="stRadio"] [role="radiogroup"] label:hover > div:first-of-type,
-[data-testid="stRadio"] [data-baseweb="radio"]:hover > div:first-child,
-[data-testid="stRadio"] [data-baseweb="radio"]:hover > div:first-of-type {
+[data-testid="stRadio"] [data-baseweb="radio"]:hover > div:first-child {
     border-color: var(--accent) !important;
 }
 
-/* Selected outer circle */
-[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) > div:first-child,
-[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) > div:first-of-type,
-[data-testid="stRadio"] [data-baseweb="radio"]:has(input:checked) > div:first-child,
-[data-testid="stRadio"] [data-baseweb="radio"]:has(input:checked) > div:first-of-type,
 [data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child,
-[data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-of-type {
+[data-testid="stRadio"] [data-baseweb="radio"]:has(input:checked) > div:first-child {
     background-color: var(--accent) !important;
-    background: var(--accent) !important;
     border-color: var(--accent) !important;
 }
 
-/* Selected inner dot */
-[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) > div:first-child > div,
-[data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) > div:first-of-type > div,
-[data-testid="stRadio"] [data-baseweb="radio"]:has(input:checked) > div:first-child > div,
-[data-testid="stRadio"] [data-baseweb="radio"]:has(input:checked) > div:first-of-type > div,
 [data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-child > div,
-[data-testid="stRadio"] [data-baseweb="radio"][aria-checked="true"] > div:first-of-type > div {
+[data-testid="stRadio"] [data-baseweb="radio"]:has(input:checked) > div:first-child > div {
     background-color: #ffffff !important;
-    background: #ffffff !important;
-    transform: scale(1) !important;
-    opacity: 1 !important;
 }
 
-[data-testid="stRadio"] input[type="radio"] {
-    accent-color: var(--accent) !important;
-}
-
-/* ---------- Native Dark Mode Toggle (st.toggle) ---------- */
-[data-testid="stToggle"],
-[data-testid="stCheckbox"] {
-    margin-bottom: 0.45rem !important;
-}
-
-[data-testid="stToggle"] label[data-baseweb="checkbox"],
-[data-testid="stCheckbox"] label[data-baseweb="checkbox"],
-[data-baseweb="checkbox"] {
-    display: inline-flex !important;
-    align-items: center !important;
-    gap: 0.5rem !important;
-    cursor: pointer !important;
-}
-
-/* Unchecked toggle track */
-[data-testid="stToggle"] label[data-baseweb="checkbox"] > div:first-child,
-[data-testid="stToggle"] label[data-baseweb="checkbox"] > div:first-of-type,
-[data-testid="stCheckbox"] label[data-baseweb="checkbox"] > div:first-child,
-[data-testid="stCheckbox"] label[data-baseweb="checkbox"] > div:first-of-type,
-[data-baseweb="checkbox"] > div:first-child,
-[data-baseweb="checkbox"] > div:first-of-type {
+/* Toggle track ONLY (color/border/box-shadow only — no layout overrides) */
+[data-baseweb="checkbox"] > div:first-child {
     background-color: var(--glass-border-strong) !important;
     border: 1.5px solid var(--text-muted) !important;
-    border-radius: 999px !important;
-    opacity: 1 !important;
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14) !important;
-    transition: background-color 180ms ease, border-color 180ms ease !important;
 }
 
-/* Toggle thumb (visible in both states) */
-[data-testid="stToggle"] label[data-baseweb="checkbox"] > div:first-child > div,
-[data-testid="stToggle"] label[data-baseweb="checkbox"] > div:first-of-type > div,
-[data-testid="stCheckbox"] label[data-baseweb="checkbox"] > div:first-child > div,
-[data-testid="stCheckbox"] label[data-baseweb="checkbox"] > div:first-of-type > div,
-[data-baseweb="checkbox"] > div:first-child > div,
-[data-baseweb="checkbox"] > div:first-of-type > div {
+[data-baseweb="checkbox"] > div:first-child > div {
     background-color: #ffffff !important;
-    border: 1px solid rgba(15, 23, 42, 0.16) !important;
     box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28) !important;
 }
 
-/* Checked toggle track */
-[data-testid="stToggle"] label[data-baseweb="checkbox"]:has(input:checked) > div:first-child,
-[data-testid="stToggle"] label[data-baseweb="checkbox"]:has(input:checked) > div:first-of-type,
-[data-testid="stCheckbox"] label[data-baseweb="checkbox"]:has(input:checked) > div:first-child,
-[data-testid="stCheckbox"] label[data-baseweb="checkbox"]:has(input:checked) > div:first-of-type,
-[data-baseweb="checkbox"]:has(input:checked) > div:first-child,
-[data-baseweb="checkbox"]:has(input:checked) > div:first-of-type {
+[data-baseweb="checkbox"]:has(input:checked) > div:first-child {
     background-color: var(--accent) !important;
     border-color: var(--accent) !important;
-}
-
-[data-testid="stToggle"] label[data-baseweb="checkbox"] p,
-[data-testid="stToggle"] label[data-baseweb="checkbox"] span,
-[data-testid="stCheckbox"] label[data-baseweb="checkbox"] p,
-[data-testid="stCheckbox"] label[data-baseweb="checkbox"] span {
-    font-family: var(--font-sans) !important;
-    font-size: 0.86rem !important;
-    font-weight: 600 !important;
-    color: var(--text-primary) !important;
 }
 
 /* ---------- Chat Messages ---------- */
