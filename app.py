@@ -71,6 +71,12 @@ if "failed_file_identifier" not in st.session_state:
     st.session_state.failed_file_identifier = None
 if "failed_file_message" not in st.session_state:
     st.session_state.failed_file_message = None
+if "pending_warning" not in st.session_state:
+    st.session_state.pending_warning = None
+
+if st.session_state.pending_warning:
+    st.warning(st.session_state.pending_warning)
+    st.session_state.pending_warning = None
 
 if st.session_state.pending_toast:
     st.toast(st.session_state.pending_toast)
@@ -154,7 +160,9 @@ with middle:
             elif handdrawn:
                 incoming_text = extract_image_text(handdrawn)
             elif video:
-                incoming_text = extract_video_text(video)
+                def _store_video_warning(msg):
+                    st.session_state.pending_warning = msg
+                incoming_text = extract_video_text(video, on_warning=_store_video_warning)
 
         stripped_text = incoming_text.strip() if incoming_text else ""
         if stripped_text and not stripped_text.startswith("Error"):
