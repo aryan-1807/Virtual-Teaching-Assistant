@@ -1,41 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+
 /* =========================================================
-   Virtual Teaching Assistant — Apple Liquid Glass Theme
-   Deep dark canvas (#07090f) with subtle ambient gradients
-   and frosted translucent glass surfaces.
+   Virtual Teaching Assistant — Dual-Theme Liquid Glass CSS
+   Light Mode: Calm Sky-Blue + Turquoise/Aqua Lake & Mist
+   Dark Mode:  Deep Dark Slate-Ocean
+   Note: Active mode variables are applied in utils/helpers.py
+   via Streamlit's theme context, defaulting cleanly to Light
+   so users are never trapped in Dark Mode.
    ========================================================= */
 
 :root {
-    --canvas-bg: #07090f;
-    --glass-fill: rgba(255, 255, 255, 0.06);
-    --glass-fill-hover: rgba(255, 255, 255, 0.10);
-    --glass-fill-strong: rgba(255, 255, 255, 0.09);
-    --glass-border: rgba(255, 255, 255, 0.16);
-    --glass-rim-top: rgba(255, 255, 255, 0.26);
-    --glass-rim-subtle: rgba(255, 255, 255, 0.10);
-    --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-    --glass-shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    --text-primary: rgba(255, 255, 255, 0.94);
-    --text-secondary: rgba(235, 240, 255, 0.68);
-    --text-muted: rgba(220, 228, 250, 0.50);
-    --accent-blue: #60a5fa;
-    --accent-indigo: #818cf8;
+    /* ---------- Light Mode Default (Sky-Blue + Aqua Mist) ---------- */
+    --canvas-bg: #e8f4fa;
+    --canvas-grad-1: rgba(56, 189, 248, 0.22);
+    --canvas-grad-2: rgba(45, 212, 191, 0.18);
+    --canvas-grad-3: rgba(186, 230, 253, 0.45);
+    --canvas-base-2: #dff1f5;
+
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-bg-hover: rgba(255, 255, 255, 0.88);
+    --glass-bg-soft: rgba(255, 255, 255, 0.56);
+    --glass-border: rgba(15, 23, 42, 0.12);
+    --glass-border-strong: rgba(15, 23, 42, 0.20);
+    --glass-rim-top: rgba(255, 255, 255, 0.92);
+    --glass-shadow: 0 10px 28px rgba(15, 42, 68, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --glass-shadow-soft: 0 4px 16px rgba(15, 42, 68, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+
+    --text-primary: #0b1320;
+    --text-secondary: #2b3a4a;
+    --text-muted: #4b5d70;
+
+    --title-grad-top: #0b1320;
+    --title-grad-bottom: #1d3557;
+
+    --accent: #0284c7;
+    --accent-hover: #0369a1;
+    --accent-soft: rgba(2, 132, 199, 0.14);
+    --accent-border: rgba(2, 132, 199, 0.34);
+
+    --btn-bg: rgba(255, 255, 255, 0.78);
+    --btn-bg-hover: rgba(255, 255, 255, 0.95);
+    --btn-disabled-bg: rgba(255, 255, 255, 0.45);
+    --btn-disabled-text: #64748b;
+    --btn-disabled-border: rgba(15, 23, 42, 0.10);
+
+    --chat-user-bg: rgba(214, 240, 250, 0.86);
+    --chat-user-border: rgba(2, 132, 199, 0.24);
+    --chat-assistant-bg: rgba(255, 255, 255, 0.80);
+    --chat-assistant-border: rgba(15, 23, 42, 0.11);
+
+    --input-bg: rgba(255, 255, 255, 0.88);
+    --input-border: rgba(15, 23, 42, 0.16);
+    --input-shadow: 0 8px 26px rgba(15, 42, 68, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    --input-submit-disabled-bg: rgba(15, 23, 42, 0.12);
+    --input-submit-disabled-fg: #64748b;
+
+    --textarea-bg: rgba(255, 255, 255, 0.82);
+    --divider-line: rgba(15, 23, 42, 0.12);
+    --logo-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(224, 242, 254, 0.78) 100%);
+    --logo-fill: rgba(2, 132, 199, 0.12);
+    --scrollbar-thumb: rgba(15, 23, 42, 0.20);
+    --scrollbar-thumb-hover: rgba(15, 23, 42, 0.34);
+
+    --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
     --radius-lg: 20px;
     --radius-md: 14px;
     --radius-sm: 10px;
-    --radius-pill: 999px;
+    --radius-pill: 28px;
 }
 
 /* ---------- Ambient Canvas ---------- */
 html, body, .stApp,
-[data-testid="stAppViewContainer"] {
+[data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
     background-color: var(--canvas-bg) !important;
     background-image:
-        radial-gradient(65% 55% at 14% 12%, rgba(59, 130, 246, 0.14) 0%, rgba(59, 130, 246, 0) 68%),
-        radial-gradient(55% 50% at 86% 18%, rgba(99, 102, 241, 0.13) 0%, rgba(99, 102, 241, 0) 68%),
-        radial-gradient(60% 55% at 52% 92%, rgba(139, 92, 246, 0.10) 0%, rgba(139, 92, 246, 0) 70%) !important;
+        radial-gradient(60% 50% at 12% 10%, var(--canvas-grad-1) 0%, transparent 70%),
+        radial-gradient(55% 50% at 88% 16%, var(--canvas-grad-2) 0%, transparent 70%),
+        radial-gradient(70% 55% at 50% 95%, var(--canvas-grad-3) 0%, transparent 72%),
+        linear-gradient(180deg, var(--canvas-bg) 0%, var(--canvas-base-2) 100%) !important;
     background-attachment: fixed !important;
     color: var(--text-primary) !important;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI", sans-serif !important;
+    font-family: var(--font-body) !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
 }
@@ -44,21 +92,32 @@ html, body, .stApp,
     background: transparent !important;
 }
 
+[data-testid="stHeader"] button,
+[data-testid="stHeader"] svg {
+    color: var(--text-primary) !important;
+    fill: var(--text-primary) !important;
+}
+
 [data-testid="stToolbar"] {
-    opacity: 0.7;
+    opacity: 0.85;
 }
 
 .block-container {
     max-width: 1440px !important;
     padding-top: 1.75rem !important;
-    padding-bottom: 4.5rem !important;
+    padding-bottom: 5.5rem !important;
     padding-left: 1.5rem !important;
     padding-right: 1.5rem !important;
 }
 
-/* ---------- Typography Defaults ---------- */
-.stApp h1, .stApp h2, .stApp h3, .stApp h4,
-.stApp p, .stApp label, .stApp span {
+/* ---------- Typography Hierarchy ---------- */
+.stApp h1, .stApp h2, .stApp h3, .stApp h4 {
+    font-family: var(--font-sans) !important;
+    color: var(--text-primary) !important;
+    letter-spacing: -0.02em !important;
+}
+
+.stApp p, .stApp li, .stApp label, .stApp span, .stApp div {
     color: var(--text-primary);
 }
 
@@ -66,18 +125,18 @@ html, body, .stApp,
 .stApp [data-testid="stCaptionContainer"] p,
 .stApp [data-testid="stCaptionContainer"] span {
     color: var(--text-secondary) !important;
-    font-size: 0.82rem !important;
-    line-height: 1.45 !important;
+    font-size: 0.81rem !important;
+    line-height: 1.48 !important;
 }
 
 hr, [data-testid="stDivider"] hr {
     border: none !important;
     height: 1px !important;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.14), transparent) !important;
-    margin: 1rem 0 !important;
+    background: linear-gradient(90deg, transparent, var(--divider-line), transparent) !important;
+    margin: 0.95rem 0 !important;
 }
 
-/* ---------- Floating Glass Side Panels (Left & Right Columns) ---------- */
+/* ---------- Floating Glass Side Panels (3-Column Layout) ---------- */
 [data-testid="stMainBlockContainer"] > div > [data-testid="stHorizontalBlock"] {
     gap: 1.15rem !important;
     align-items: flex-start !important;
@@ -85,69 +144,68 @@ hr, [data-testid="stDivider"] hr {
 
 [data-testid="stMainBlockContainer"] > div > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child,
 [data-testid="stMainBlockContainer"] > div > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child {
-    background: var(--glass-fill) !important;
-    backdrop-filter: blur(20px) saturate(160%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(16px) saturate(145%) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(145%) !important;
     border: 1px solid var(--glass-border) !important;
     border-top: 1px solid var(--glass-rim-top) !important;
     border-radius: var(--radius-lg) !important;
     box-shadow: var(--glass-shadow) !important;
-    padding: 1.1rem 0.95rem 1.25rem 0.95rem !important;
+    padding: 1.1rem 0.95rem 1.2rem 0.95rem !important;
 }
 
 [data-testid="stMainBlockContainer"] > div > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:nth-child(2) {
     padding: 0.25rem 0.65rem 1rem 0.65rem !important;
 }
 
-/* ---------- Hero Header & Refined Glass Mortarboard ---------- */
+/* ---------- Hero Header & Adaptive Mortarboard Icon ---------- */
 .hero-header {
     text-align: center;
-    padding: 0.6rem 1rem 1.15rem 1rem;
-    margin-bottom: 0.4rem;
+    padding: 0.55rem 1rem 1.15rem 1rem;
+    margin-bottom: 0.35rem;
 }
 
 .logo-box {
-    width: 68px;
-    height: 68px;
+    width: 66px;
+    height: 66px;
     margin: 0 auto 0.85rem auto;
-    border-radius: 20px;
+    border-radius: 19px;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.05) 100%);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    border-top: 1px solid rgba(255, 255, 255, 0.34);
-    box-shadow:
-        0 10px 28px rgba(0, 0, 0, 0.38),
-        inset 0 1px 0 rgba(255, 255, 255, 0.28),
-        inset 0 -8px 16px rgba(96, 165, 250, 0.06);
+    background: var(--logo-bg);
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid var(--glass-rim-top);
+    box-shadow: var(--glass-shadow-soft);
+    color: var(--text-primary);
 }
 
 .logo-box svg {
     width: 34px;
     height: 34px;
     display: block;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.30));
 }
 
 .main-title {
+    font-family: var(--font-sans);
     text-align: center;
-    font-size: 2.15rem;
+    font-size: 2.18rem;
     font-weight: 700;
-    letter-spacing: -0.028em;
+    letter-spacing: -0.03em;
     line-height: 1.18;
     margin: 0 0 0.35rem 0;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(214, 224, 245, 0.82) 100%);
+    background: linear-gradient(180deg, var(--title-grad-top) 0%, var(--title-grad-bottom) 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .subtitle {
+    font-family: var(--font-body);
     text-align: center;
     font-size: 0.96rem;
-    font-weight: 400;
+    font-weight: 500;
     letter-spacing: -0.005em;
     color: var(--text-secondary);
     margin: 0;
@@ -155,53 +213,55 @@ hr, [data-testid="stDivider"] hr {
 
 /* ---------- Panel Titles & History Items ---------- */
 .glass-panel-title {
-    font-size: 0.78rem;
-    font-weight: 600;
-    letter-spacing: 0.06em;
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--text-secondary);
     margin: 0.1rem 0 0.65rem 0;
     display: flex;
     align-items: center;
-    gap: 0.45rem;
+    gap: 0.4rem;
 }
 
 .glass-history-list {
     display: flex;
     flex-direction: column;
-    gap: 0.4rem;
+    gap: 0.42rem;
     margin-bottom: 0.35rem;
 }
 
 .glass-history-item {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.10);
-    border-top: 1px solid rgba(255, 255, 255, 0.16);
+    background: var(--glass-bg-soft);
+    border: 1px solid var(--glass-border);
+    border-top: 1px solid var(--glass-rim-top);
     border-radius: var(--radius-sm);
     padding: 0.48rem 0.68rem;
     font-size: 0.82rem;
+    font-weight: 500;
     line-height: 1.35;
-    color: rgba(240, 244, 255, 0.88);
+    color: var(--text-primary);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    box-shadow: var(--glass-shadow-soft);
     transition: background 180ms ease, border-color 180ms ease;
 }
 
 .glass-history-item:hover {
-    background: rgba(255, 255, 255, 0.09);
-    border-color: rgba(255, 255, 255, 0.18);
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-strong);
 }
 
 .glass-history-empty {
     font-size: 0.80rem;
-    line-height: 1.45;
+    line-height: 1.48;
     color: var(--text-muted);
-    padding: 0.55rem 0.65rem;
+    padding: 0.58rem 0.68rem;
     border-radius: var(--radius-sm);
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px dashed rgba(255, 255, 255, 0.12);
+    background: var(--glass-bg-soft);
+    border: 1px dashed var(--glass-border-strong);
 }
 
 /* ---------- Status Pill ---------- */
@@ -212,16 +272,17 @@ hr, [data-testid="stDivider"] hr {
     gap: 0.5rem;
     width: fit-content;
     max-width: 100%;
-    margin: 0 auto 0.9rem auto;
-    padding: 0.44rem 0.95rem;
-    border-radius: var(--radius-pill);
-    background: var(--glass-fill);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    margin: 0 auto 0.95rem auto;
+    padding: 0.46rem 1rem;
+    border-radius: 999px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
     border: 1px solid var(--glass-border);
     border-top: 1px solid var(--glass-rim-top);
     box-shadow: var(--glass-shadow-soft);
-    font-size: 0.83rem;
+    font-size: 0.84rem;
+    font-weight: 500;
     color: var(--text-secondary);
 }
 
@@ -234,13 +295,15 @@ hr, [data-testid="stDivider"] hr {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.35);
+    background: var(--text-muted);
+    opacity: 0.65;
     flex-shrink: 0;
 }
 
 .glass-status-dot.active {
-    background: #60a5fa;
-    box-shadow: 0 0 8px rgba(96, 165, 250, 0.65);
+    background: var(--accent);
+    opacity: 1;
+    box-shadow: 0 0 8px var(--accent-soft);
 }
 
 /* ---------- File Uploaders ---------- */
@@ -248,89 +311,109 @@ hr, [data-testid="stDivider"] hr {
     margin-bottom: 0.55rem !important;
 }
 
+[data-testid="stFileUploader"] label,
+[data-testid="stFileUploader"] label p,
 [data-testid="stFileUploader"] > label {
-    font-size: 0.82rem !important;
-    font-weight: 500 !important;
-    color: rgba(242, 246, 255, 0.88) !important;
-    margin-bottom: 0.25rem !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.83rem !important;
+    font-weight: 600 !important;
+    color: var(--text-primary) !important;
+    margin-bottom: 0.28rem !important;
 }
 
 [data-testid="stFileUploaderDropzone"] {
-    background: rgba(255, 255, 255, 0.05) !important;
-    backdrop-filter: blur(18px) saturate(150%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.22) !important;
+    background: var(--glass-bg-soft) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-top: 1px solid var(--glass-rim-top) !important;
     border-radius: var(--radius-md) !important;
-    padding: 0.65rem 0.7rem !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+    padding: 0.65rem 0.72rem !important;
+    box-shadow: var(--glass-shadow-soft) !important;
     transition: background 180ms ease, border-color 180ms ease !important;
 }
 
 [data-testid="stFileUploaderDropzone"]:hover {
-    background: rgba(255, 255, 255, 0.09) !important;
-    border-color: rgba(255, 255, 255, 0.24) !important;
+    background: var(--glass-bg-hover) !important;
+    border-color: var(--accent-border) !important;
 }
 
 [data-testid="stFileUploaderDropzoneInstructions"] span,
-[data-testid="stFileUploaderDropzoneInstructions"] small {
+[data-testid="stFileUploaderDropzoneInstructions"] small,
+[data-testid="stFileUploaderDropzoneInstructions"] div {
     color: var(--text-secondary) !important;
     font-size: 0.76rem !important;
 }
 
+[data-testid="stFileUploaderDropzone"] svg {
+    color: var(--accent) !important;
+    fill: currentColor !important;
+}
+
 [data-testid="stFileUploaderDropzone"] button {
-    background: rgba(255, 255, 255, 0.09) !important;
+    background: var(--btn-bg) !important;
     color: var(--text-primary) !important;
-    border: 1px solid rgba(255, 255, 255, 0.18) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.28) !important;
+    border: 1px solid var(--glass-border-strong) !important;
+    border-top: 1px solid var(--glass-rim-top) !important;
     border-radius: var(--radius-sm) !important;
-    padding: 0.28rem 0.68rem !important;
+    padding: 0.30rem 0.72rem !important;
     font-size: 0.78rem !important;
-    font-weight: 500 !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+    font-weight: 600 !important;
+    box-shadow: var(--glass-shadow-soft) !important;
 }
 
 [data-testid="stFileUploaderDropzone"] button:hover {
-    background: rgba(255, 255, 255, 0.14) !important;
-    border-color: rgba(255, 255, 255, 0.28) !important;
+    background: var(--btn-bg-hover) !important;
+    border-color: var(--accent-border) !important;
 }
 
 /* ---------- Action Buttons & Controls ---------- */
 div.stButton > button {
-    background: rgba(255, 255, 255, 0.07) !important;
-    backdrop-filter: blur(20px) saturate(160%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
+    background: var(--btn-bg) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
     color: var(--text-primary) !important;
     border: 1px solid var(--glass-border) !important;
     border-top: 1px solid var(--glass-rim-top) !important;
     border-radius: var(--radius-md) !important;
-    padding: 0.54rem 0.65rem !important;
+    padding: 0.56rem 0.65rem !important;
+    font-family: var(--font-sans) !important;
     font-size: 0.85rem !important;
-    font-weight: 500 !important;
-    letter-spacing: -0.005em !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
     box-shadow: var(--glass-shadow-soft) !important;
-    transition: transform 160ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease !important;
+    transition: transform 150ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+div.stButton > button p,
+div.stButton > button span {
+    color: inherit !important;
+    font-weight: 600 !important;
 }
 
 div.stButton > button:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.12) !important;
-    border-color: rgba(255, 255, 255, 0.28) !important;
-    border-top-color: rgba(255, 255, 255, 0.40) !important;
+    background: var(--btn-bg-hover) !important;
+    border-color: var(--accent-border) !important;
     transform: translateY(-1px) !important;
-    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+    box-shadow: var(--glass-shadow) !important;
 }
 
 div.stButton > button:active:not(:disabled) {
     transform: translateY(0px) !important;
-    background: rgba(255, 255, 255, 0.09) !important;
 }
 
 div.stButton > button:disabled {
-    background: rgba(255, 255, 255, 0.03) !important;
-    border-color: rgba(255, 255, 255, 0.08) !important;
-    border-top-color: rgba(255, 255, 255, 0.10) !important;
-    color: rgba(255, 255, 255, 0.34) !important;
+    background: var(--btn-disabled-bg) !important;
+    border-color: var(--btn-disabled-border) !important;
+    color: var(--btn-disabled-text) !important;
+    opacity: 1 !important;
     box-shadow: none !important;
+    cursor: not-allowed !important;
+}
+
+div.stButton > button:disabled p,
+div.stButton > button:disabled span {
+    color: var(--btn-disabled-text) !important;
 }
 
 /* ---------- Complexity Radio Selector ---------- */
@@ -345,41 +428,41 @@ div.stButton > button:disabled {
 }
 
 [data-testid="stRadio"] [role="radiogroup"] > label {
-    background: rgba(255, 255, 255, 0.05) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.18) !important;
+    background: var(--glass-bg-soft) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-top: 1px solid var(--glass-rim-top) !important;
     border-radius: var(--radius-md) !important;
     padding: 0.58rem 0.78rem !important;
     margin: 0 !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+    box-shadow: var(--glass-shadow-soft) !important;
     transition: background 180ms ease, border-color 180ms ease !important;
     cursor: pointer !important;
 }
 
 [data-testid="stRadio"] [role="radiogroup"] > label:hover {
-    background: rgba(255, 255, 255, 0.09) !important;
-    border-color: rgba(255, 255, 255, 0.22) !important;
+    background: var(--glass-bg-hover) !important;
+    border-color: var(--glass-border-strong) !important;
 }
 
 [data-testid="stRadio"] [role="radiogroup"] > label:has(input:checked) {
-    background: rgba(96, 165, 250, 0.14) !important;
-    border-color: rgba(129, 140, 248, 0.38) !important;
-    border-top-color: rgba(191, 219, 254, 0.48) !important;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.20) !important;
+    background: var(--accent-soft) !important;
+    border-color: var(--accent-border) !important;
+    box-shadow: var(--glass-shadow-soft) !important;
 }
 
 [data-testid="stRadio"] [role="radiogroup"] > label p {
+    font-family: var(--font-sans) !important;
     font-size: 0.88rem !important;
-    font-weight: 500 !important;
+    font-weight: 600 !important;
     color: var(--text-primary) !important;
 }
 
-/* ---------- Chat Messages (Liquid Glass Bubbles) ---------- */
+/* ---------- Chat Messages ---------- */
 [data-testid="stChatMessage"] {
-    background: var(--glass-fill) !important;
-    backdrop-filter: blur(20px) saturate(160%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(160%) !important;
-    border: 1px solid var(--glass-border) !important;
+    background: var(--chat-assistant-bg) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid var(--chat-assistant-border) !important;
     border-top: 1px solid var(--glass-rim-top) !important;
     border-radius: var(--radius-lg) !important;
     padding: 0.95rem 1.15rem !important;
@@ -387,60 +470,137 @@ div.stButton > button:disabled {
     box-shadow: var(--glass-shadow-soft) !important;
 }
 
-[data-testid="stChatMessage"][data-testid="stChatMessageUser"],
-.stChatMessage[data-testid="stChatMessageUser"] {
+.stChatMessage[data-testid="stChatMessageUser"],
+[data-testid="stChatMessage"][data-testid="stChatMessageUser"] {
     margin-left: auto !important;
     width: fit-content !important;
     max-width: 80% !important;
-    background: rgba(96, 165, 250, 0.12) !important;
-    border-color: rgba(147, 197, 253, 0.24) !important;
-    border-top-color: rgba(219, 234, 254, 0.34) !important;
+    background: var(--chat-user-bg) !important;
+    border-color: var(--chat-user-border) !important;
 }
 
 .stChatMessage[data-testid="stChatMessageAssistant"] {
     margin-right: auto !important;
     width: 100% !important;
     max-width: 88% !important;
-    background: rgba(255, 255, 255, 0.06) !important;
 }
 
-[data-testid="stChatMessage"] p {
-    margin-top: 0 !important;
+[data-testid="stChatMessage"] p,
+[data-testid="stChatMessage"] li,
+[data-testid="stChatMessage"] span {
     color: var(--text-primary) !important;
-    line-height: 1.58 !important;
+    line-height: 1.6 !important;
 }
 
-/* ---------- Chat Input Bar ---------- */
+[data-testid="stChatMessage"] .stMarkdown p {
+    margin-top: 0 !important;
+}
+
+/* ---------- Curved Single-Pill Chat Input (No Double Boxes) ---------- */
+[data-testid="stBottom"],
+[data-testid="stBottom"] > div,
+[data-testid="stBottomBlockContainer"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
 [data-testid="stChatInput"] {
-    background: rgba(255, 255, 255, 0.07) !important;
-    backdrop-filter: blur(22px) saturate(165%) !important;
-    -webkit-backdrop-filter: blur(22px) saturate(165%) !important;
-    border: 1px solid var(--glass-border) !important;
-    border-top: 1px solid var(--glass-rim-top) !important;
+    background: var(--input-bg) !important;
+    backdrop-filter: blur(18px) saturate(150%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
+    border: 1px solid var(--input-border) !important;
     border-radius: var(--radius-pill) !important;
-    box-shadow: var(--glass-shadow) !important;
-    padding: 0.15rem 0.45rem !important;
+    box-shadow: var(--input-shadow) !important;
+    padding: 0.30rem 0.42rem 0.30rem 0.95rem !important;
+    display: flex !important;
+    align-items: center !important;
+    min-height: 50px !important;
+    overflow: hidden !important;
+    transition: border-color 180ms ease, box-shadow 180ms ease !important;
+}
+
+[data-testid="stChatInput"]:focus-within {
+    border-color: var(--accent) !important;
+    box-shadow: var(--input-shadow), 0 0 0 3px var(--accent-soft) !important;
+}
+
+/* Strip nested BaseWeb borders/backgrounds to eliminate double boxes */
+[data-testid="stChatInput"] > div,
+[data-testid="stChatInput"] > div > div,
+[data-testid="stChatInput"] [data-baseweb="textarea"],
+[data-testid="stChatInput"] [data-baseweb="base-input"] {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    outline: none !important;
+}
+
+[data-testid="stChatInput"] > div {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    gap: 0.45rem !important;
 }
 
 [data-testid="stChatInput"] textarea {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    outline: none !important;
     color: var(--text-primary) !important;
-    font-size: 0.92rem !important;
+    caret-color: var(--accent) !important;
+    font-family: var(--font-body) !important;
+    font-size: 0.93rem !important;
+    line-height: 1.42 !important;
+    padding: 0.45rem 0.25rem !important;
+    margin: 0 !important;
+    min-height: 2.2rem !important;
 }
 
 [data-testid="stChatInput"] textarea::placeholder {
     color: var(--text-muted) !important;
+    opacity: 1 !important;
 }
 
+[data-testid="stChatInputSubmitButton"],
 [data-testid="stChatInput"] button {
-    background: rgba(255, 255, 255, 0.12) !important;
-    border: 1px solid rgba(255, 255, 255, 0.20) !important;
-    border-radius: 50% !important;
-    color: var(--text-primary) !important;
+    border-radius: 999px !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    min-height: 36px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: var(--accent) !important;
+    border: none !important;
+    color: #ffffff !important;
+    box-shadow: 0 3px 10px var(--accent-soft) !important;
+    flex-shrink: 0 !important;
+    transition: background 160ms ease, transform 140ms ease !important;
 }
 
-[data-testid="stChatInput"] button:hover {
-    background: rgba(96, 165, 250, 0.28) !important;
-    border-color: rgba(191, 219, 254, 0.40) !important;
+[data-testid="stChatInputSubmitButton"]:hover:not(:disabled),
+[data-testid="stChatInput"] button:hover:not(:disabled) {
+    background: var(--accent-hover) !important;
+    transform: translateY(-1px) !important;
+}
+
+[data-testid="stChatInputSubmitButton"]:disabled,
+[data-testid="stChatInput"] button:disabled {
+    background: var(--input-submit-disabled-bg) !important;
+    color: var(--input-submit-disabled-fg) !important;
+    box-shadow: none !important;
+}
+
+[data-testid="stChatInputSubmitButton"] svg,
+[data-testid="stChatInput"] button svg {
+    fill: currentColor !important;
+    color: currentColor !important;
 }
 
 /* ---------- Cards, Flashcards & Expanders ---------- */
@@ -448,50 +608,56 @@ div.stButton > button:disabled {
 .glass-flashcard {
     padding: 0.95rem 1.05rem;
     border-radius: var(--radius-md);
-    background: rgba(255, 255, 255, 0.07);
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
     border: 1px solid var(--glass-border);
     border-top: 1px solid var(--glass-rim-top);
     box-shadow: var(--glass-shadow-soft);
     margin-bottom: 0.65rem;
     color: var(--text-primary);
-    line-height: 1.5;
+    line-height: 1.52;
 }
 
 [data-testid="stExpander"] {
-    background: rgba(255, 255, 255, 0.05) !important;
-    backdrop-filter: blur(18px) saturate(155%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(155%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.14) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.22) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-top: 1px solid var(--glass-rim-top) !important;
     border-radius: var(--radius-md) !important;
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+    box-shadow: var(--glass-shadow-soft) !important;
     overflow: hidden;
 }
 
-[data-testid="stExpander"] summary {
-    color: rgba(242, 246, 255, 0.90) !important;
-    font-weight: 500 !important;
-    font-size: 0.88rem !important;
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary span,
+[data-testid="stExpander"] summary p {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    font-size: 0.87rem !important;
 }
 
 /* ---------- Text Area & Alerts ---------- */
 [data-testid="stTextArea"] textarea {
-    background: rgba(7, 9, 15, 0.55) !important;
-    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    background: var(--textarea-bg) !important;
+    border: 1px solid var(--glass-border) !important;
     border-radius: var(--radius-sm) !important;
-    color: rgba(235, 240, 255, 0.86) !important;
+    color: var(--text-primary) !important;
     font-size: 0.82rem !important;
 }
 
 [data-testid="stAlert"] {
-    background: rgba(255, 255, 255, 0.07) !important;
-    backdrop-filter: blur(18px) saturate(150%) !important;
-    -webkit-backdrop-filter: blur(18px) saturate(150%) !important;
-    border: 1px solid rgba(255, 255, 255, 0.16) !important;
-    border-top: 1px solid rgba(255, 255, 255, 0.24) !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(14px) !important;
+    -webkit-backdrop-filter: blur(14px) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-top: 1px solid var(--glass-rim-top) !important;
     border-radius: var(--radius-md) !important;
+    color: var(--text-primary) !important;
+}
+
+[data-testid="stAlert"] p {
     color: var(--text-primary) !important;
 }
 
@@ -506,10 +672,10 @@ div.stButton > button:disabled {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: rgba(255, 255, 255, 0.16);
+    background: var(--scrollbar-thumb);
     border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: rgba(255, 255, 255, 0.28);
+    background: var(--scrollbar-thumb-hover);
 }
