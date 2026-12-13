@@ -12,35 +12,35 @@ def render_uploaders():
     if "vid_version" not in st.session_state:
         st.session_state.vid_version = 0
 
-    tab_pdf, tab_img, tab_sketch, tab_vid = st.tabs(["PDF", "Image", "Sketch", "Video"])
+    st.markdown("<div class='glass-panel-title'>Sources</div>", unsafe_allow_html=True)
 
-    with tab_pdf:
-        pdf = st.file_uploader(
-            "Upload PDF",
-            type=["pdf"],
-            key=f"pdf_uploader_{st.session_state.pdf_version}",
-        )
+    # 1. Image Uploader
+    image = st.file_uploader(
+        "Upload Image",
+        type=["png", "jpg", "jpeg"],
+        key=f"img_uploader_{st.session_state.img_version}",
+    )
 
-    with tab_img:
-        image = st.file_uploader(
-            "Upload Image",
-            type=["png", "jpg", "jpeg"],
-            key=f"img_uploader_{st.session_state.img_version}",
-        )
+    # 2. PDF Uploader
+    pdf = st.file_uploader(
+        "Upload PDF",
+        type=["pdf"],
+        key=f"pdf_uploader_{st.session_state.pdf_version}",
+    )
 
-    with tab_sketch:
-        handdrawn = st.file_uploader(
-            "Upload Hand Drawn",
-            type=["png", "jpg", "jpeg"],
-            key=f"hand_uploader_{st.session_state.hand_version}",
-        )
-        st.caption("Handwritten sketches are OCR-extracted and auto-solved on upload.")
+    # 3. Hand-Drawn Uploader
+    handdrawn = st.file_uploader(
+        "Upload Hand Drawn",
+        type=["png", "jpg", "jpeg"],
+        key=f"hand_uploader_{st.session_state.hand_version}",
+    )
+    st.caption("Handwritten sketches are OCR-extracted and auto-solved on upload.")
 
-    with tab_vid:
-        video = st.file_uploader(
-            "Upload Video",
-            type=["mp4"],
-            key=f"vid_uploader_{st.session_state.vid_version}",
-        )
+    # 4. Video Uploader
+    video = st.file_uploader(
+        "Upload Video",
+        type=["mp4"],
+        key=f"vid_uploader_{st.session_state.vid_version}",
+    )
 
     return image, pdf, handdrawn, video

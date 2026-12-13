@@ -1,8 +1,8 @@
 import streamlit as st
 
-def render_buttons(disabled=False):
 
-    c1, c2, c3, c4, c5 = st.columns(5)
+def render_buttons(disabled=False):
+    c1, c2, c3, c4, c5 = st.columns(5, gap="small")
 
     summarize = c1.button("Summarize", use_container_width=True, disabled=disabled)
     mcq = c2.button("Frame MCQ", use_container_width=True, disabled=disabled)
