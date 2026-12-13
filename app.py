@@ -67,6 +67,10 @@ if "pending_toast" not in st.session_state:
     st.session_state.pending_toast = None
 if "active_chunk_count" not in st.session_state:
     st.session_state.active_chunk_count = 0
+if "failed_file_identifier" not in st.session_state:
+    st.session_state.failed_file_identifier = None
+if "failed_file_message" not in st.session_state:
+    st.session_state.failed_file_message = None
 
 if st.session_state.pending_toast:
     st.toast(st.session_state.pending_toast)
@@ -115,10 +119,15 @@ with middle:
         st.session_state.active_file_type = detected_type
         st.session_state.last_execution_query = ""
         st.session_state.active_chunk_count = 0
+        st.session_state.failed_file_identifier = None
+        st.session_state.failed_file_message = None
         clear_session_storage(st.session_state.session_id)
         st.rerun()
 
-    if current_source_name is None and st.session_state.processed_file_identifier is not None:
+    if current_source_name is None and (
+        st.session_state.processed_file_identifier is not None
+        or st.session_state.failed_file_identifier is not None
+    ):
         st.session_state.last_answer = ""
         st.session_state.current_mode = "QA"
         st.session_state.chat_history = []
@@ -126,11 +135,17 @@ with middle:
         st.session_state.active_file_type = None
         st.session_state.last_execution_query = ""
         st.session_state.active_chunk_count = 0
+        st.session_state.failed_file_identifier = None
+        st.session_state.failed_file_message = None
         clear_session_storage(st.session_state.session_id)
         st.rerun()
 
     # --- PROCESSING PIPELINE ENGINE & AUTO-SOLVER ---
-    if current_source_name and st.session_state.processed_file_identifier != current_source_name:
+    if (
+        current_source_name
+        and st.session_state.processed_file_identifier != current_source_name
+        and st.session_state.failed_file_identifier != current_source_name
+    ):
         with st.spinner(f"Reading content from {current_source_name}..."):
             if pdf:
                 incoming_text = extract_pdf_text(pdf)
@@ -141,7 +156,10 @@ with middle:
             elif video:
                 incoming_text = extract_video_text(video)
 
-        if incoming_text and incoming_text.strip() and "Error" not in incoming_text:
+        stripped_text = incoming_text.strip() if incoming_text else ""
+        if stripped_text and not stripped_text.startswith("Error"):
+            st.session_state.failed_file_identifier = None
+            st.session_state.failed_file_message = None
             save_document(incoming_text, session_id=st.session_state.session_id)
             index, chunks = create_vector_store(incoming_text)
             save_vector_store(index, chunks, session_id=st.session_state.session_id)
@@ -161,12 +179,29 @@ with middle:
                     st.session_state.current_mode = "QA"
                     st.session_state.last_execution_query = execution_query
 
-                    st.session_state.chat_history.append({"role": "user", "content": f"📝 *Uploaded Handwritten Sketch:* \"{incoming_text.strip()}\"", "mode": "QA"})
+                    st.session_state.chat_history.append({"role": "user", "content": f"📝 *Uploaded Handwritten Sketch:* \"{stripped_text}\"", "mode": "QA"})
                     st.session_state.chat_history.append({"role": "assistant", "content": cleaned_answer, "mode": "QA", "level": level})
 
             st.rerun()
-        elif incoming_text and "Error" in incoming_text:
-            st.error(incoming_text)
+        elif stripped_text.startswith("Error"):
+            st.session_state.failed_file_identifier = current_source_name
+            st.session_state.failed_file_message = ("error", stripped_text)
+            st.error(stripped_text)
+        else:
+            empty_msg = "No selectable text found in this file. For scanned pages, upload them via Image/Hand Drawn so OCR is used."
+            st.session_state.failed_file_identifier = current_source_name
+            st.session_state.failed_file_message = ("warning", empty_msg)
+            st.warning(empty_msg)
+    elif current_source_name and st.session_state.failed_file_identifier == current_source_name:
+        msg_info = st.session_state.failed_file_message
+        if msg_info and msg_info[0] == "error":
+            st.error(msg_info[1])
+        else:
+            st.warning(
+                msg_info[1]
+                if msg_info
+                else "No selectable text found in this file. For scanned pages, upload them via Image/Hand Drawn so OCR is used."
+            )
 
     # Active source status & Action Toolbar
     has_source = st.session_state.processed_file_identifier is not None
@@ -201,6 +236,8 @@ with middle:
             st.session_state.last_answer = ""
             st.session_state.last_execution_query = ""
             st.session_state.active_chunk_count = 0
+            st.session_state.failed_file_identifier = None
+            st.session_state.failed_file_message = None
             st.session_state.chat_history = []
             st.session_state.pending_toast = "🗑️ Cleared active source cache."
             clear_session_storage(st.session_state.session_id)
@@ -271,7 +308,7 @@ with middle:
     if st.session_state.chat_history:
         st.divider()
 
-        for message in st.session_state.chat_history:
+        for msg_idx, message in enumerate(st.session_state.chat_history):
             with st.chat_message(message["role"]):
                 if message["role"] == "user":
                     st.markdown(message["content"])
@@ -284,9 +321,16 @@ with middle:
                             for idx, item in enumerate(parsed_questions):
                                 st.markdown(f"**Q: {item['question']}**")
                                 options_list = [f"{k}: {v}" for k, v in item["options"].items()]
-                                user_choice = st.radio("Select your answer:", options_list, key=f"chat_radio_{idx}_{hash(item['question'])}")
+                                user_choice = st.radio(
+                                    "Select your answer:",
+                                    options_list,
+                                    key=f"chat_radio_{msg_idx}_{idx}",
+                                )
 
-                                if st.button(f"Submit Answer Choice {idx+1}", key=f"chat_btn_{idx}_{hash(item['question'])}"):
+                                if st.button(
+                                    f"Submit Answer Choice {idx+1}",
+                                    key=f"chat_btn_{msg_idx}_{idx}",
+                                ):
                                     if user_choice[0] == item["correct"]:
                                         st.success(f"🎯 Correct! Option {item['correct']} is right.")
                                     else:
@@ -302,8 +346,9 @@ with middle:
                             cols = st.columns(2)
                             for i, card in enumerate(parsed_cards):
                                 with cols[i % 2]:
+                                    safe_front = html.escape(str(card["front"])).replace("\n", "<br>")
                                     st.markdown(
-                                        f'<div class="glass-flashcard"><strong>Concept {i+1}:</strong><br>{card["front"]}</div>',
+                                        f'<div class="glass-flashcard"><strong>Concept {i+1}:</strong><br>{safe_front}</div>',
                                         unsafe_allow_html=True,
                                     )
                                     with st.expander("🔄 Flip Card"):
