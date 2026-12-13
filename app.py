@@ -73,6 +73,7 @@ with left:
     image, pdf, handdrawn, video = render_sidebar()
 
 with right:
+    st.toggle("🌙 Dark mode", key="vta_dark")
     level = render_complexity()
 
 with middle:
