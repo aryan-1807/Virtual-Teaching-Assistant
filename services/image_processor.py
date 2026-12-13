@@ -2,16 +2,30 @@ import easyocr
 import numpy as np
 from PIL import Image
 
+try:
+    import streamlit as st
+
+    @st.cache_resource(show_spinner=False)
+    def _get_ocr_reader():
+        return easyocr.Reader(['en'], gpu=False)
+except Exception:
+    _cached_reader = None
+
+    def _get_ocr_reader():
+        global _cached_reader
+        if _cached_reader is None:
+            _cached_reader = easyocr.Reader(['en'], gpu=False)
+        return _cached_reader
+
+
 def extract_image_text(image_file):
     try:
         # Convert uploaded file to OpenCV/Numpy format
         image = Image.open(image_file)
         img_np = np.array(image)
-        
-        # Initialize the reader inside the function (Lazy Loading)
-        # This keeps the app from hanging during deployment boot!
-        reader = easyocr.Reader(['en'], gpu=False)
-        
+
+        reader = _get_ocr_reader()
+
         results = reader.readtext(img_np)
         extracted_text = " ".join([res[1] for res in results])
         

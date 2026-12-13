@@ -16,5 +16,3 @@ def render_header():
         "<div class='subtitle'>Ask From Your Own File</div>",
         unsafe_allow_html=True
     )
-
-    st.write("")

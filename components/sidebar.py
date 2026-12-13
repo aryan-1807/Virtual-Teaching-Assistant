@@ -15,9 +15,10 @@ def render_sidebar():
                 
                 # Only display user questions to keep history clean
                 if role == "user" or "role" not in item:
-                    preview_text = str(content)[:25]
-                    if st.button(f"💬 {preview_text}...", key=f"hist_{idx}"):
-                        pass
+                    preview_text = str(content).strip()
+                    if len(preview_text) > 32:
+                        preview_text = preview_text[:32] + "..."
+                    st.caption(f"💬 {preview_text}")
     else:
         st.caption("No active history items saved in this session.")
         

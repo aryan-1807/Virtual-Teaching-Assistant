@@ -55,6 +55,14 @@ if "active_file_type" not in st.session_state:
     st.session_state.active_file_type = None
 if "last_execution_query" not in st.session_state:
     st.session_state.last_execution_query = ""
+if "pending_toast" not in st.session_state:
+    st.session_state.pending_toast = None
+if "active_chunk_count" not in st.session_state:
+    st.session_state.active_chunk_count = 0
+
+if st.session_state.pending_toast:
+    st.toast(st.session_state.pending_toast)
+    st.session_state.pending_toast = None
 
 # 2. UI Layout Structures
 left, middle, right = st.columns([1.3, 4, 1.2])
@@ -97,6 +105,7 @@ with middle:
         st.session_state.chat_history = []
         st.session_state.active_file_type = detected_type
         st.session_state.last_execution_query = ""
+        st.session_state.active_chunk_count = 0
         save_document("")
         st.rerun()
 
@@ -107,6 +116,7 @@ with middle:
         st.session_state.processed_file_identifier = None
         st.session_state.active_file_type = None
         st.session_state.last_execution_query = ""
+        st.session_state.active_chunk_count = 0
         save_document("")
         st.rerun()
 
@@ -127,37 +137,8 @@ with middle:
             index, chunks = create_vector_store(incoming_text)
             save_vector_store(index, chunks)
             st.session_state.processed_file_identifier = current_source_name
-            
-            # --- CUSTOM CENTER TOP FLASH TOAST INJECTION ---
-            st.markdown(f"""
-                <div id="custom-toast" style="
-                    position: fixed;
-                    top: 25px;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    background-color: #10b981;
-                    color: white;
-                    padding: 12px 24px;
-                    border-radius: 8px;
-                    font-weight: 500;
-                    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
-                    z-index: 999999;
-                    animation: fadeout 1.5s forwards;
-                    font-family: sans-serif;
-                    display: flex;
-                    align-items: center;
-                    gap: 8px;
-                ">
-                    🎯 Loaded and indexed {current_source_name}!
-                </div>
-                <style>
-                    @keyframes fadeout {{
-                        0% {{ opacity: 1; top: 25px; }}
-                        75% {{ opacity: 1; top: 25px; }}
-                        100% {{ opacity: 0; top: -60px; display: none; }}
-                    }}
-                </style>
-            """, unsafe_allow_html=True)
+            st.session_state.active_chunk_count = len(chunks)
+            st.session_state.pending_toast = f"🎯 Loaded and indexed {current_source_name} ({len(chunks)} chunks)!"
             
             # AUTO-SOLVE PIPELINE FOR SKETCHES
             if detected_type == "handdrawn":
@@ -178,10 +159,16 @@ with middle:
         elif incoming_text and "Error" in incoming_text:
             st.error(incoming_text)
 
-    # Action Toolbar
-    summarize, mcq, flashcard, qa_mode, read = render_buttons()
+    # Active source status & Action Toolbar
+    has_source = st.session_state.processed_file_identifier is not None
+    if has_source:
+        st.caption(f"📚 Active source: **{st.session_state.processed_file_identifier}** · {st.session_state.active_chunk_count} indexed chunks")
+    else:
+        st.caption("Upload a PDF, image, hand-drawn sketch, or video in the left panel to enable study tools.")
 
-    if st.session_state.processed_file_identifier:
+    summarize, mcq, flashcard, qa_mode, read = render_buttons(disabled=not has_source)
+
+    if has_source:
         if st.button("🗑️ Clear Active Source Cache"):
             st.session_state.img_version += 1
             st.session_state.pdf_version += 1
@@ -191,7 +178,9 @@ with middle:
             st.session_state.active_file_type = None
             st.session_state.last_answer = ""
             st.session_state.last_execution_query = ""
+            st.session_state.active_chunk_count = 0
             st.session_state.chat_history = []
+            st.session_state.pending_toast = "🗑️ Cleared active source cache."
             save_document("")
             st.rerun()
 
@@ -220,7 +209,7 @@ with middle:
         active_trigger = True
 
     # --- CHAT INPUT INTERFACE WIDGET ---
-    user_chat_input = st.chat_input("Ask anything about your active file layout...")
+    user_chat_input = st.chat_input("Ask a question about your uploaded study material...")
     if user_chat_input and user_chat_input.strip():
         task_mode = "QA"
         execution_query = user_chat_input.strip()

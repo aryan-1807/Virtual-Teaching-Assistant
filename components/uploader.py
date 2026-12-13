@@ -31,6 +31,7 @@ def render_uploaders():
         type=["png", "jpg", "jpeg"], 
         key=f"hand_uploader_{st.session_state.hand_version}"
     )
+    st.caption("Handwritten sketches are OCR-extracted and auto-solved on upload.")
     
     # 4. Video Uploader
     video = st.file_uploader(

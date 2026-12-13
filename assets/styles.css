@@ -1,20 +1,22 @@
 .main-title{
     text-align:center;
-    font-size:48px;
+    font-size:36px;
     font-weight:bold;
+    margin-bottom:4px;
 }
 
 .subtitle{
     text-align:center;
-    font-size:22px;
+    font-size:18px;
     color:#cccccc;
+    margin-bottom:8px;
 }
 
 .logo-box{
     text-align:center;
-    font-size:80px;
-    margin-top:20px;
-    margin-bottom:20px;
+    font-size:48px;
+    margin-top:6px;
+    margin-bottom:6px;
 }
 
 .card{

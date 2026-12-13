@@ -1,8 +1,7 @@
 import streamlit as st
 
 def render_complexity():
-
-    return st.radio(
+    selected = st.radio(
         "Complexity",
         [
             "Beginner",
@@ -11,3 +10,5 @@ def render_complexity():
         ],
         index=1
     )
+    st.caption("Adjusts explanation depth for Q&A, summaries, MCQs, and flashcards.")
+    return selected
