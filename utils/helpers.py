@@ -4,26 +4,26 @@ import streamlit.components.v1 as components
 _DARK_THEME_OVERRIDES = """
 :root:not([data-vta-theme="light"]) {
     color-scheme: dark;
-    --canvas-bg: #07111e;
-    --canvas-base-2: #0b1829;
-    --canvas-grad-1: rgba(56, 189, 248, 0.13);
-    --canvas-grad-2: rgba(45, 212, 191, 0.09);
-    --canvas-grad-3: rgba(99, 102, 241, 0.11);
+    --canvas-bg: #090d16;
+    --canvas-mid: #0b111e;
+    --canvas-end: #0d1424;
+    --canvas-glow-1: rgba(56, 189, 248, 0.09);
+    --canvas-glow-2: rgba(99, 102, 241, 0.10);
 
-    --glass-bg: rgba(15, 27, 45, 0.76);
-    --glass-bg-hover: rgba(23, 39, 64, 0.88);
-    --glass-bg-soft: rgba(15, 27, 45, 0.58);
-    --glass-border: rgba(255, 255, 255, 0.14);
-    --glass-border-strong: rgba(255, 255, 255, 0.24);
-    --glass-rim-top: rgba(255, 255, 255, 0.22);
-    --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    --glass-shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    --glass-bg: rgba(17, 25, 42, 0.82);
+    --glass-bg-hover: rgba(24, 35, 58, 0.90);
+    --glass-bg-soft: rgba(17, 25, 42, 0.64);
+    --glass-border: rgba(255, 255, 255, 0.13);
+    --glass-border-strong: rgba(255, 255, 255, 0.22);
+    --glass-rim-top: rgba(255, 255, 255, 0.20);
+    --glass-shadow: 0 14px 34px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+    --glass-shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.09);
 
-    --text-primary: #f4f8fc;
+    --text-primary: #f8fafc;
     --text-secondary: #cbd5e1;
     --text-muted: #94a3b8;
 
-    --title-grad-top: #f8fbff;
+    --title-grad-top: #f8fafc;
     --title-grad-bottom: #cbd5e1;
 
     --accent: #38bdf8;
@@ -31,26 +31,26 @@ _DARK_THEME_OVERRIDES = """
     --accent-soft: rgba(56, 189, 248, 0.16);
     --accent-border: rgba(56, 189, 248, 0.38);
 
-    --btn-bg: rgba(19, 34, 56, 0.78);
-    --btn-bg-hover: rgba(29, 49, 78, 0.90);
-    --btn-disabled-bg: rgba(15, 27, 45, 0.44);
-    --btn-disabled-text: rgba(203, 213, 225, 0.48);
+    --btn-bg: rgba(21, 31, 52, 0.82);
+    --btn-bg-hover: rgba(31, 45, 74, 0.92);
+    --btn-disabled-bg: rgba(17, 25, 42, 0.48);
+    --btn-disabled-text: rgba(203, 213, 225, 0.46);
     --btn-disabled-border: rgba(255, 255, 255, 0.08);
 
-    --chat-user-bg: rgba(20, 44, 72, 0.84);
+    --chat-user-bg: rgba(23, 41, 68, 0.86);
     --chat-user-border: rgba(56, 189, 248, 0.28);
-    --chat-assistant-bg: rgba(15, 27, 45, 0.80);
-    --chat-assistant-border: rgba(255, 255, 255, 0.14);
+    --chat-assistant-bg: rgba(17, 25, 42, 0.84);
+    --chat-assistant-border: rgba(255, 255, 255, 0.13);
 
-    --input-bg: rgba(15, 27, 45, 0.88);
-    --input-border: rgba(255, 255, 255, 0.20);
-    --input-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --input-bg: rgba(17, 25, 42, 0.90);
+    --input-border: rgba(255, 255, 255, 0.18);
+    --input-shadow: 0 10px 28px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     --input-submit-disabled-bg: rgba(255, 255, 255, 0.12);
     --input-submit-disabled-fg: #94a3b8;
 
-    --textarea-bg: rgba(7, 17, 30, 0.72);
-    --divider-line: rgba(255, 255, 255, 0.14);
-    --logo-bg: linear-gradient(155deg, rgba(30, 52, 82, 0.82) 0%, rgba(15, 27, 45, 0.72) 100%);
+    --textarea-bg: rgba(9, 13, 22, 0.76);
+    --divider-line: rgba(255, 255, 255, 0.13);
+    --logo-bg: linear-gradient(155deg, rgba(28, 41, 68, 0.88) 0%, rgba(17, 25, 42, 0.78) 100%);
     --logo-fill: rgba(56, 189, 248, 0.18);
     --scrollbar-thumb: rgba(255, 255, 255, 0.18);
     --scrollbar-thumb-hover: rgba(255, 255, 255, 0.30);
@@ -63,9 +63,19 @@ _THEME_SYNC_SCRIPT = """
   const parentWin = window.parent;
   const root = parentWin.document.documentElement;
 
+  function isDarkHex(hex) {
+    if (!hex || typeof hex !== "string") return null;
+    const h = hex.trim().replace("#", "");
+    if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+    const r = parseInt(h.slice(0, 2), 16);
+    const g = parseInt(h.slice(2, 4), 16);
+    const b = parseInt(h.slice(4, 6), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) < 128;
+  }
+
   function detectMode() {
+    // 1. Check Streamlit's explicit client-side theme choice in localStorage
     try {
-      // 1. Check Streamlit's explicit client-side theme choice in localStorage
       const ls = parentWin.localStorage;
       for (let i = 0; i < ls.length; i++) {
         const key = ls.key(i);
@@ -81,15 +91,25 @@ _THEME_SYNC_SCRIPT = """
               ? "dark"
               : "light";
           }
-          // Custom theme base fallback
-          const base = parsed && parsed.themeInput && parsed.themeInput.base;
-          if (base === 1 || String(base).toLowerCase() === "dark") return "dark";
-          if (base === 0 || String(base).toLowerCase() === "light") return "light";
+          const ti = parsed && parsed.themeInput;
+          if (ti) {
+            if (ti.base === 1 || String(ti.base).toLowerCase() === "dark") return "dark";
+            if (ti.base === 0 || String(ti.base).toLowerCase() === "light") return "light";
+            const bgDark = isDarkHex(ti.backgroundColor);
+            if (bgDark !== null) return bgDark ? "dark" : "light";
+          }
         }
       }
     } catch (e) {}
 
-    // 2. Fallback to system preference when no explicit choice is stored
+    // 2. Check data-theme attribute if set by Streamlit
+    try {
+      const attr = String(root.getAttribute("data-theme") || "").toLowerCase();
+      if (attr.includes("dark")) return "dark";
+      if (attr.includes("light")) return "light";
+    } catch (e) {}
+
+    // 3. Fallback to OS color-scheme preference (System default)
     try {
       return parentWin.matchMedia("(prefers-color-scheme: dark)").matches
         ? "dark"
@@ -103,6 +123,7 @@ _THEME_SYNC_SCRIPT = """
     const mode = detectMode();
     if (root.getAttribute("data-vta-theme") !== mode) {
       root.setAttribute("data-vta-theme", mode);
+      root.style.colorScheme = mode;
     }
   }
 
@@ -120,7 +141,7 @@ _THEME_SYNC_SCRIPT = """
     parentWin.addEventListener("storage", applyTheme);
 
     // Lightweight poll catches same-tab localStorage updates from Streamlit's Settings menu
-    parentWin.setInterval(applyTheme, 350);
+    parentWin.setInterval(applyTheme, 300);
   }
 })();
 </script>

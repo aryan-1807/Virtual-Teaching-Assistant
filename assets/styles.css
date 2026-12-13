@@ -1,66 +1,63 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
 
 /* =========================================================
-   Virtual Teaching Assistant — Dual-Theme Liquid Glass CSS
-   Light Mode: Calm Sky-Blue + Turquoise/Aqua Lake & Mist
-   Dark Mode:  Deep Dark Slate-Ocean
-   Note: Active mode variables are applied in utils/helpers.py
-   via Streamlit's theme context, defaulting cleanly to Light
-   so users are never trapped in Dark Mode.
+   Virtual Teaching Assistant — Intentional Dual-Theme System
+   Light Theme: "Daylight Sky & Aqua Glass"
+   Dark Theme:  "Deep Slate Glass"
    ========================================================= */
 
 :root,
 html[data-vta-theme="light"] {
     color-scheme: light;
 
-    /* ---------- Light Mode Default (Sky-Blue + Aqua Mist) ---------- */
-    --canvas-bg: #e8f4fa;
-    --canvas-grad-1: rgba(56, 189, 248, 0.22);
-    --canvas-grad-2: rgba(45, 212, 191, 0.18);
-    --canvas-grad-3: rgba(186, 230, 253, 0.45);
-    --canvas-base-2: #dff1f5;
+    /* ---------- Light Theme ("Daylight Sky & Aqua Glass") ---------- */
+    --canvas-bg: #e9f4fa;
+    --canvas-mid: #d8eef4;
+    --canvas-end: #f2f8fb;
+    --canvas-glow-1: rgba(56, 189, 248, 0.18);
+    --canvas-glow-2: rgba(45, 212, 191, 0.14);
 
-    --glass-bg: rgba(255, 255, 255, 0.72);
-    --glass-bg-hover: rgba(255, 255, 255, 0.88);
-    --glass-bg-soft: rgba(255, 255, 255, 0.56);
+    --glass-bg: rgba(255, 255, 255, 0.80);
+    --glass-bg-hover: rgba(255, 255, 255, 0.92);
+    --glass-bg-soft: rgba(255, 255, 255, 0.64);
     --glass-border: rgba(15, 23, 42, 0.12);
     --glass-border-strong: rgba(15, 23, 42, 0.20);
-    --glass-rim-top: rgba(255, 255, 255, 0.92);
-    --glass-shadow: 0 10px 28px rgba(15, 42, 68, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    --glass-shadow-soft: 0 4px 16px rgba(15, 42, 68, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.90);
+    --glass-rim-top: rgba(255, 255, 255, 0.94);
+    --glass-shadow: 0 12px 30px rgba(15, 42, 68, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --glass-shadow-soft: 0 4px 16px rgba(15, 42, 68, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.90);
 
-    --text-primary: #0b1320;
-    --text-secondary: #2b3a4a;
-    --text-muted: #4b5d70;
+    --text-primary: #0a1320;
+    --text-secondary: #2d4156;
+    --text-muted: #51657a;
 
-    --title-grad-top: #0b1320;
-    --title-grad-bottom: #1d3557;
+    --title-grad-top: #0a1320;
+    --title-grad-bottom: #1e3a5f;
 
     --accent: #0284c7;
     --accent-hover: #0369a1;
-    --accent-soft: rgba(2, 132, 199, 0.14);
+    --accent-soft: rgba(2, 132, 199, 0.13);
     --accent-border: rgba(2, 132, 199, 0.34);
 
-    --btn-bg: rgba(255, 255, 255, 0.78);
-    --btn-bg-hover: rgba(255, 255, 255, 0.95);
-    --btn-disabled-bg: rgba(255, 255, 255, 0.45);
+    --btn-bg: rgba(255, 255, 255, 0.82);
+    --btn-bg-hover: rgba(255, 255, 255, 0.96);
+    --btn-disabled-bg: rgba(255, 255, 255, 0.50);
     --btn-disabled-text: #64748b;
     --btn-disabled-border: rgba(15, 23, 42, 0.10);
 
-    --chat-user-bg: rgba(214, 240, 250, 0.86);
+    --chat-user-bg: rgba(214, 240, 250, 0.88);
     --chat-user-border: rgba(2, 132, 199, 0.24);
-    --chat-assistant-bg: rgba(255, 255, 255, 0.80);
+    --chat-assistant-bg: rgba(255, 255, 255, 0.82);
     --chat-assistant-border: rgba(15, 23, 42, 0.11);
 
-    --input-bg: rgba(255, 255, 255, 0.88);
-    --input-border: rgba(15, 23, 42, 0.16);
-    --input-shadow: 0 8px 26px rgba(15, 42, 68, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.98);
-    --input-submit-disabled-bg: rgba(15, 23, 42, 0.12);
+    --input-bg: rgba(255, 255, 255, 0.90);
+    --input-border: rgba(15, 23, 42, 0.15);
+    --input-shadow: 0 8px 24px rgba(15, 42, 68, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.98);
+    --input-submit-disabled-bg: rgba(15, 23, 42, 0.11);
     --input-submit-disabled-fg: #64748b;
 
-    --textarea-bg: rgba(255, 255, 255, 0.82);
+    --textarea-bg: rgba(255, 255, 255, 0.84);
     --divider-line: rgba(15, 23, 42, 0.12);
-    --logo-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(224, 242, 254, 0.78) 100%);
+    --logo-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(216, 238, 244, 0.85) 100%);
     --logo-fill: rgba(2, 132, 199, 0.12);
     --scrollbar-thumb: rgba(15, 23, 42, 0.20);
     --scrollbar-thumb-hover: rgba(15, 23, 42, 0.34);
@@ -77,27 +74,27 @@ html[data-vta-theme="light"] {
 html[data-vta-theme="dark"] {
     color-scheme: dark;
 
-    /* ---------- Dark Mode (Deep Dark Slate-Ocean) ---------- */
-    --canvas-bg: #07111e;
-    --canvas-base-2: #0b1829;
-    --canvas-grad-1: rgba(56, 189, 248, 0.13);
-    --canvas-grad-2: rgba(45, 212, 191, 0.09);
-    --canvas-grad-3: rgba(99, 102, 241, 0.11);
+    /* ---------- Dark Theme ("Deep Slate Glass") ---------- */
+    --canvas-bg: #090d16;
+    --canvas-mid: #0b111e;
+    --canvas-end: #0d1424;
+    --canvas-glow-1: rgba(56, 189, 248, 0.09);
+    --canvas-glow-2: rgba(99, 102, 241, 0.10);
 
-    --glass-bg: rgba(15, 27, 45, 0.76);
-    --glass-bg-hover: rgba(23, 39, 64, 0.88);
-    --glass-bg-soft: rgba(15, 27, 45, 0.58);
-    --glass-border: rgba(255, 255, 255, 0.14);
-    --glass-border-strong: rgba(255, 255, 255, 0.24);
-    --glass-rim-top: rgba(255, 255, 255, 0.22);
-    --glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-    --glass-shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+    --glass-bg: rgba(17, 25, 42, 0.82);
+    --glass-bg-hover: rgba(24, 35, 58, 0.90);
+    --glass-bg-soft: rgba(17, 25, 42, 0.64);
+    --glass-border: rgba(255, 255, 255, 0.13);
+    --glass-border-strong: rgba(255, 255, 255, 0.22);
+    --glass-rim-top: rgba(255, 255, 255, 0.20);
+    --glass-shadow: 0 14px 34px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.11);
+    --glass-shadow-soft: 0 6px 20px rgba(0, 0, 0, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.09);
 
-    --text-primary: #f4f8fc;
+    --text-primary: #f8fafc;
     --text-secondary: #cbd5e1;
     --text-muted: #94a3b8;
 
-    --title-grad-top: #f8fbff;
+    --title-grad-top: #f8fafc;
     --title-grad-bottom: #cbd5e1;
 
     --accent: #38bdf8;
@@ -105,26 +102,26 @@ html[data-vta-theme="dark"] {
     --accent-soft: rgba(56, 189, 248, 0.16);
     --accent-border: rgba(56, 189, 248, 0.38);
 
-    --btn-bg: rgba(19, 34, 56, 0.78);
-    --btn-bg-hover: rgba(29, 49, 78, 0.90);
-    --btn-disabled-bg: rgba(15, 27, 45, 0.44);
-    --btn-disabled-text: rgba(203, 213, 225, 0.48);
+    --btn-bg: rgba(21, 31, 52, 0.82);
+    --btn-bg-hover: rgba(31, 45, 74, 0.92);
+    --btn-disabled-bg: rgba(17, 25, 42, 0.48);
+    --btn-disabled-text: rgba(203, 213, 225, 0.46);
     --btn-disabled-border: rgba(255, 255, 255, 0.08);
 
-    --chat-user-bg: rgba(20, 44, 72, 0.84);
+    --chat-user-bg: rgba(23, 41, 68, 0.86);
     --chat-user-border: rgba(56, 189, 248, 0.28);
-    --chat-assistant-bg: rgba(15, 27, 45, 0.80);
-    --chat-assistant-border: rgba(255, 255, 255, 0.14);
+    --chat-assistant-bg: rgba(17, 25, 42, 0.84);
+    --chat-assistant-border: rgba(255, 255, 255, 0.13);
 
-    --input-bg: rgba(15, 27, 45, 0.88);
-    --input-border: rgba(255, 255, 255, 0.20);
-    --input-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    --input-bg: rgba(17, 25, 42, 0.90);
+    --input-border: rgba(255, 255, 255, 0.18);
+    --input-shadow: 0 10px 28px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.12);
     --input-submit-disabled-bg: rgba(255, 255, 255, 0.12);
     --input-submit-disabled-fg: #94a3b8;
 
-    --textarea-bg: rgba(7, 17, 30, 0.72);
-    --divider-line: rgba(255, 255, 255, 0.14);
-    --logo-bg: linear-gradient(155deg, rgba(30, 52, 82, 0.82) 0%, rgba(15, 27, 45, 0.72) 100%);
+    --textarea-bg: rgba(9, 13, 22, 0.76);
+    --divider-line: rgba(255, 255, 255, 0.13);
+    --logo-bg: linear-gradient(155deg, rgba(28, 41, 68, 0.88) 0%, rgba(17, 25, 42, 0.78) 100%);
     --logo-fill: rgba(56, 189, 248, 0.18);
     --scrollbar-thumb: rgba(255, 255, 255, 0.18);
     --scrollbar-thumb-hover: rgba(255, 255, 255, 0.30);
@@ -136,15 +133,15 @@ html, body, .stApp,
 [data-testid="stMain"] {
     background-color: var(--canvas-bg) !important;
     background-image:
-        radial-gradient(60% 50% at 12% 10%, var(--canvas-grad-1) 0%, transparent 70%),
-        radial-gradient(55% 50% at 88% 16%, var(--canvas-grad-2) 0%, transparent 70%),
-        radial-gradient(70% 55% at 50% 95%, var(--canvas-grad-3) 0%, transparent 72%),
-        linear-gradient(180deg, var(--canvas-bg) 0%, var(--canvas-base-2) 100%) !important;
+        radial-gradient(62% 52% at 14% 12%, var(--canvas-glow-1) 0%, transparent 70%),
+        radial-gradient(56% 48% at 86% 18%, var(--canvas-glow-2) 0%, transparent 70%),
+        linear-gradient(160deg, var(--canvas-bg) 0%, var(--canvas-mid) 52%, var(--canvas-end) 100%) !important;
     background-attachment: fixed !important;
     color: var(--text-primary) !important;
     font-family: var(--font-body) !important;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    transition: background-color 220ms ease, color 220ms ease;
 }
 
 [data-testid="stSidebar"],
